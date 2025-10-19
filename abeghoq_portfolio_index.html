@@ -1,0 +1,228 @@
+<!--
+Abeghoq — Single-page Cinematic Dark Portfolio
+Instructions:
+- Replace the placeholder email and social links in the CONTACT section.
+- Add your video files (YouTube/Vimeo embeds or local files) into the #portfolio .video-grid when ready.
+- To host for free: push this file to GitHub and enable GitHub Pages, or deploy the folder to Netlify (drag & drop).
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Abeghoq — Full-Stack Video Editor</title>
+  <meta name="description" content="Abeghoq — Full-Stack Video Editor | Cinematic edits, color grading, sound design, and full production editing." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,400;0,700;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#07060a;
+      --panel:#0f0d13;
+      --muted:#9aa0a6;
+      --accent:#a78bfa; /* soft purple */
+      --accent-2:#60a5fa; /* bluish */
+      --glass: rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter,system-ui,Segoe UI,Roboto,Arial; background:radial-gradient(1200px 600px at 10% 10%, rgba(96,165,250,0.06), transparent), radial-gradient(1000px 500px at 90% 90%, rgba(167,139,250,0.04), transparent), var(--bg); color:#e6eef8; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    }
+    .container{max-width:1100px;margin:0 auto;padding:36px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:6px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:800;color:#07060a;font-family:Playfair Display, serif;font-size:20px;box-shadow:0 6px 30px rgba(10,10,12,0.6)}
+    nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-weight:600}
+    nav a:hover{color: #fff}
+
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center;padding:80px 0}
+    .hero-left h1{font-family:Playfair Display, serif;font-size:48px;margin:0 0 12px;letter-spacing:-1px}
+    .tagline{color:var(--muted);font-size:16px;margin-bottom:18px}
+    .cta{display:flex;gap:12px}
+    .btn{background:linear-gradient(90deg,var(--accent),var(--accent-2));padding:12px 18px;border-radius:10px;color:#07060a;font-weight:700;border:none;cursor:pointer}
+    .btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);font-weight:600}
+
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:18px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.03)}
+
+    .hero-right{padding:18px;border-radius:14px}
+    .hero-meta{display:flex;flex-direction:column;gap:8px}
+    .meta-row{display:flex;justify-content:space-between;gap:8px}
+    .meta{font-size:13px;color:var(--muted)}
+
+    section{padding:60px 0;border-top:1px solid rgba(255,255,255,0.02)}
+    h2{font-family:Playfair Display, serif;font-size:28px;margin:0 0 10px}
+    p.lead{color:var(--muted);max-width:720px;line-height:1.6}
+
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+    .service{padding:18px;border-radius:12px;background:var(--glass);border:1px solid rgba(255,255,255,0.02)}
+    .service h3{margin:0 0 8px;font-size:16px}
+    .service p{margin:0;color:var(--muted);font-size:14px}
+
+    .portfolio .video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+    .video-placeholder{height:180px;border-radius:10px;border:1px dashed rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;color:var(--muted);background:linear-gradient(180deg,rgba(255,255,255,0.005),transparent)}
+
+    .contact-grid{display:flex;gap:18px;align-items:flex-start}
+    .contact-info{flex:1}
+    .socials{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+    .socials a{color:var(--muted);text-decoration:none;padding:8px;border-radius:8px;background:rgba(255,255,255,0.01);display:inline-block}
+
+    footer{padding:24px 0;color:var(--muted);font-size:13px;text-align:center}
+
+    /* responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;gap:22px}
+      .hero-right{order:2}
+      .portfolio .video-grid{grid-template-columns:repeat(2,1fr)}
+      .services{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:640px){
+      .container{padding:20px}
+      .logo{width:48px;height:48px;font-size:18px}
+      .services{grid-template-columns:1fr}
+      .portfolio .video-grid{grid-template-columns:1fr}
+      header{flex-direction:column;align-items:flex-start;gap:12px}
+      nav a{margin-left:8px}
+      .hero-left h1{font-size:34px}
+    }
+
+    .small{font-size:13px;color:var(--muted)}
+    .accent{color:var(--accent)}
+
+    /* smooth anchor scroll */
+    html{scroll-behavior:smooth}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">AQ</div>
+        <div>
+          <div style="font-weight:800">Abeghoq</div>
+          <div class="small">Full-Stack Video Editor</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="home" class="hero">
+        <div class="hero-left">
+          <h1>Crafting cinematic stories—one frame at a time.</h1>
+          <div class="tagline">I combine editing, color grading, sound design and motion to shape emotional narratives for films, music, and brands.</div>
+          <div class="cta">
+            <a class="btn" href="#contact">Hire / Contact</a>
+            <a class="btn secondary" href="#portfolio">View Portfolio</a>
+          </div>
+          <div style="margin-top:18px;color:var(--muted);font-size:14px;max-width:680px;line-height:1.6">
+            <strong>Specialties:</strong> Narrative editing, trailer cuts, music videos, long-form YouTube series edits, color grading (DaVinci Resolve), motion graphics basics (After Effects), audio cleanup and mix.
+          </div>
+        </div>
+
+        <aside class="hero-right card">
+          <div class="hero-meta">
+            <div class="meta-row"><div class="meta"><strong>Location</strong></div><div class="meta">Remote / International</div></div>
+            <div class="meta-row"><div class="meta"><strong>Availability</strong></div><div class="meta">Freelance — Open to projects</div></div>
+            <div class="meta-row"><div class="meta"><strong>Tools</strong></div><div class="meta">Premiere • After Effects • Resolve • Audition • FCP</div></div>
+            <div style="margin-top:10px" class="small">Want a one-page PDF CV or showreel trimmed to 60s? Contact me.</div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="about">
+        <h2>About</h2>
+        <p class="lead">I'm <strong>Abeghoq</strong>, a full-stack video editor who loves bold visuals and careful pacing. My aim is simple: communicate feeling first, technique second. I approach projects from script to final export — cutting with storytelling intent, refining sound to personal taste, and pushing color to serve emotion.</p>
+        <p class="lead" style="margin-top:12px">Over the years I've worked on independent short films, music promos, and creator content — focusing on craft and a cinematic look. I build efficient workflows so ideas move from timeline to audience without losing soul.</p>
+      </section>
+
+      <section id="services">
+        <h2>Services</h2>
+        <div class="services">
+          <div class="service card">
+            <h3>Editorial & Storytelling</h3>
+            <p>Structural edits, scene rhythm, pacing and narrative shaping — from trailers to long-form episodes.</p>
+          </div>
+          <div class="service card">
+            <h3>Color Grading</h3>
+            <p>Cinematic color grades tailored to mood — primary/secondary grading, scene matching, LUT implementation.</p>
+          </div>
+          <div class="service card">
+            <h3>Audio & Mix</h3>
+            <p>Dialogue cleanup, sound design accents, mix prep and final mastering for web and broadcast.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="portfolio" class="portfolio">
+        <h2>Portfolio</h2>
+        <p class="lead">Videos coming soon — this area is reserved for showreels, full cuts and selected projects. When you’re ready, embed YouTube/Vimeo links or upload files and they will appear here.</p>
+
+        <!-- Video grid: empty placeholders for now. Replace placeholders with actual embedded iframes or video tags later. -->
+        <div class="video-grid">
+          <div class="video-placeholder card">Video slot — upload later</div>
+          <div class="video-placeholder card">Video slot — upload later</div>
+          <div class="video-placeholder card">Video slot — upload later</div>
+        </div>
+
+        <div style="margin-top:12px;color:var(--muted);font-size:13px">Tip: For each video add a short caption with role (e.g., Editor, Colorist), software used, and a 1-line description of the goal.</div>
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <div class="contact-grid">
+          <div class="contact-info">
+            <p class="lead">For inquiries, rates, or to request a custom showreel, drop a line via email or connect on social.</p>
+            <div style="margin-top:12px">
+              <div><strong>Email</strong></div>
+              <!-- Replace the email href with your real address -->
+              <div style="margin-top:6px"><a href="mailto:your.email@example.com" style="color:var(--accent);text-decoration:none;font-weight:700">your.email@example.com</a></div>
+
+              <div style="margin-top:14px"><strong>Social</strong></div>
+              <div class="socials">
+                <!-- Replace these hrefs with your actual profiles -->
+                <a href="#" aria-label="Instagram">Instagram — @yourhandle</a>
+                <a href="#" aria-label="LinkedIn">LinkedIn — /in/yourprofile</a>
+                <a href="#" aria-label="YouTube">YouTube — Channel</a>
+              </div>
+            </div>
+          </div>
+
+          <div style="min-width:240px" class="card">
+            <div style="font-weight:700;font-size:16px">Quick pitch</div>
+            <p class="small" style="margin-top:8px;color:var(--muted)">Paste a short 1–2 sentence brief here and visitors will know what projects you’re open to. Example: "Looking for cinematic music video work and feature film trailer editing. Available for remote and on-site projects."</p>
+            <div style="margin-top:10px"><a class="btn" href="mailto:your.email@example.com">Email Me</a></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div>© <span id="year"></span> Abeghoq — Full-Stack Video Editor · Built with minimal design</div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Small helper: replace placeholders quickly in-browser (dev convenience)
+    // To change email/socials without editing file: open console and run
+    // setContact('you@domain.com',['https://instagram.com/you','https://linkedin.com/in/you','https://youtube.com/channel/xxx'])
+    function setContact(email, socials){
+      const a = document.querySelector('a[href^="mailto:"]');
+      if(a) a.href = 'mailto:'+email, a.textContent = email;
+      const links = document.querySelectorAll('.socials a');
+      socials = socials || [];
+      links.forEach((lnk,i)=>{ lnk.href = socials[i] || '#'; if(socials[i]) lnk.style.color = 'var(--accent)'; });
+    }
+  </script>
+</body>
+</html>
